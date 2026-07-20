@@ -1,0 +1,29 @@
+{
+  "hints": [
+    {
+      "id": 1,
+      "cost": 10,
+      "text": "CipherVault claims to use 'military-grade encryption.' AES-CBC is a real, secure mode of operation — but only when every piece of it is used correctly. Start by exploring how the Notes feature actually behaves rather than assuming the crypto is fine just because the algorithm name sounds strong."
+    },
+    {
+      "id": 2,
+      "cost": 20,
+      "text": "Try creating two notes with the exact same content. Look closely at their ciphertext prefixes on the Notes page. In a correctly implemented encryption scheme, encrypting the same plaintext twice should never produce the same output. What does it mean if it does here?"
+    },
+    {
+      "id": 3,
+      "cost": 30,
+      "text": "AES-CBC uses something called an Initialization Vector (IV) to make sure encrypting the same plaintext multiple times still produces different ciphertext. Some pages in this application — including the internal diagnostics tooling and the support ticket queue — mention IV-related details in the fine print. Go read them carefully."
+    },
+    {
+      "id": 4,
+      "cost": 45,
+      "text": "There's a feature on the Audit page that lets you submit your own text and get back encrypted output. Because the IV never changes, that endpoint doesn't just encrypt your input in isolation — it encrypts your input concatenated with something else on the server. If you can control exactly where your input ends and that unknown data begins, what could you learn about the unknown part, one byte at a time?"
+    },
+    {
+      "id": 5,
+      "cost": 60,
+      "text": "This is a byte-at-a-time chosen-plaintext attack. Pad your submitted input so a single unknown byte lands at the very end of a ciphertext block, then brute-force all 256 possible values for that position and compare ciphertext blocks until you find a match — that match tells you the correct byte. Shift forward one byte at a time and repeat. No AES key required. If you want to see this technique implemented end-to-end, the official solver script demonstrates it in full."
+    }
+  ]
+}

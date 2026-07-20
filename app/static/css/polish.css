@@ -1,0 +1,358 @@
+/*
+  polish.css
+  ----------
+  CipherVault — Day 7 visual polish layer.
+
+  This stylesheet sits ON TOP of Bootstrap and any existing app styles.
+  It only affects appearance (spacing, typography, colors, cards,
+  buttons, badges, tables, footer, empty states, responsiveness) and
+  does not introduce or change any functionality.
+
+  How to use:
+  Add this line inside <head> in app/templates/base.html, AFTER your
+  existing Bootstrap/CSS links so it can layer on top:
+
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
+
+  No other template changes are required — these rules target standard
+  Bootstrap classes already used throughout the app (card, btn, badge,
+  table, navbar, footer, etc.).
+*/
+
+/* ---------------------------------------------------------------------
+   1. Global typography & spacing
+--------------------------------------------------------------------- */
+
+:root {
+  --cv-primary: #4f46e5;      /* indigo - primary brand accent */
+  --cv-primary-dark: #4338ca;
+  --cv-surface: #ffffff;
+  --cv-surface-muted: #f8f9fb;
+  --cv-border: #e5e7eb;
+  --cv-text: #1f2937;
+  --cv-text-muted: #6b7280;
+  --cv-radius: 0.75rem;
+  --cv-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --cv-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background-color: var(--cv-surface-muted);
+  color: var(--cv-text);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cv-text);
+}
+
+main {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+/* Comfortable default spacing between stacked sections/cards */
+.container > * + *,
+main > * + * {
+  margin-top: 1.25rem;
+}
+
+/* ---------------------------------------------------------------------
+   2. Cards
+--------------------------------------------------------------------- */
+
+.card {
+  border: 1px solid var(--cv-border);
+  border-radius: var(--cv-radius);
+  box-shadow: var(--cv-shadow);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: var(--cv-shadow-hover);
+}
+
+.card-header {
+  background-color: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+  font-weight: 600;
+  border-top-left-radius: var(--cv-radius);
+  border-top-right-radius: var(--cv-radius);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.card-text {
+  color: var(--cv-text-muted);
+}
+
+/* ---------------------------------------------------------------------
+   3. Buttons
+--------------------------------------------------------------------- */
+
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+  padding: 0.5rem 1.1rem;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--cv-primary);
+  border-color: var(--cv-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--cv-primary-dark);
+  border-color: var(--cv-primary-dark);
+}
+
+.btn-outline-secondary {
+  border-color: var(--cv-border);
+  color: var(--cv-text-muted);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--cv-surface-muted);
+  color: var(--cv-text);
+}
+
+.btn-sm {
+  border-radius: 0.4rem;
+}
+
+/* ---------------------------------------------------------------------
+   4. Badges
+--------------------------------------------------------------------- */
+
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.7em;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.badge.bg-secondary {
+  background-color: #eef0f3 !important;
+  color: var(--cv-text-muted) !important;
+}
+
+.badge.bg-success {
+  background-color: #dcfce7 !important;
+  color: #166534 !important;
+}
+
+.badge.bg-warning {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+.badge.bg-danger {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+/* ---------------------------------------------------------------------
+   5. Tables
+--------------------------------------------------------------------- */
+
+.table {
+  background-color: var(--cv-surface);
+  border-radius: var(--cv-radius);
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background-color: var(--cv-surface-muted);
+  color: var(--cv-text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--cv-border);
+  padding: 0.85rem 1rem;
+}
+
+.table tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--cv-surface-muted);
+}
+
+/* ---------------------------------------------------------------------
+   6. Navbar
+--------------------------------------------------------------------- */
+
+.navbar {
+  box-shadow: var(--cv-shadow);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nav-link {
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------
+   7. Footer
+--------------------------------------------------------------------- */
+
+footer {
+  border-top: 1px solid var(--cv-border);
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  color: var(--cv-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+footer a {
+  color: var(--cv-text-muted);
+  text-decoration: underline;
+}
+
+footer a:hover {
+  color: var(--cv-primary);
+}
+
+/* ---------------------------------------------------------------------
+   8. Empty states
+--------------------------------------------------------------------- */
+
+.cv-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--cv-text-muted);
+}
+
+.cv-empty-state .cv-empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.6;
+}
+
+.cv-empty-state h5 {
+  color: var(--cv-text);
+  margin-bottom: 0.5rem;
+}
+
+.cv-empty-state p {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------------
+   9. Forms
+--------------------------------------------------------------------- */
+
+.form-control,
+.form-select {
+  border-radius: 0.5rem;
+  border-color: var(--cv-border);
+  padding: 0.55rem 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--cv-primary);
+  box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+/* ---------------------------------------------------------------------
+   10. Alerts (used for rate-limit / error messages)
+--------------------------------------------------------------------- */
+
+.alert {
+  border-radius: var(--cv-radius);
+  border: 1px solid transparent;
+}
+
+.alert-warning {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.alert-danger {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+/* ---------------------------------------------------------------------
+   11. Responsive / mobile layout
+--------------------------------------------------------------------- */
+
+@media (max-width: 576px) {
+  main {
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+  }
+
+  .card-body {
+    padding: 1.1rem;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 0.6rem 0.65rem;
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .btn + .btn {
+    margin-top: 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .card-body {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "CipherVault",
+  "category": "Cryptography",
+  "difficulty": "Beginner",
+  "description": "VaultCorp swears their AES-128-CBC encryption is unbreakable. As the newest member of the security team, your job is to prove otherwise. Explore the dashboard, inspect encrypted notes, and dig into the audit page's diagnostic utility to recover a secret hidden inside another user's encrypted vault \u2014 without ever cracking AES itself.",
+  "tags": [
+    "cryptography",
+    "aes",
+    "aes-cbc",
+    "iv-reuse",
+    "web",
+    "beginner-friendly",
+    "flask"
+  ],
+  "flag_format": "CIPHERVAULT{...}",
+  "estimated_solve_time_minutes": 45,
+  "suggested_points": 250,
+  "author": "Your Name / Team Name",
+  "hints": [
+    {
+      "cost": 0,
+      "text": "Take a close look at how encrypted notes are generated. Does anything about the encryption process stay the same across different notes?"
+    },
+    {
+      "cost": 25,
+      "text": "In AES-CBC mode, the IV (Initialization Vector) should be unique for every encryption. What happens if it isn't?"
+    },
+    {
+      "cost": 50,
+      "text": "The audit page's 'Engineering Diagnostic Utility' lets you compare data. Think about what information you could infer by comparing two ciphertexts that share the same IV and key."
+    },
+    {
+      "cost": 75,
+      "text": "You don't need to break AES. You need to exploit the relationship between two ciphertexts encrypted with the same IV to recover plaintext information via XOR."
+    }
+  ],
+  "deployment_notes": {
+    "requires_docker": true,
+    "exposed_port": 5000,
+    "health_check_endpoint": "/health",
+    "persistent_storage": "SQLite database file, recreated via deploy/reset_challenge.sh",
+    "rate_limiting": "Lightweight in-app rate limiting is enabled on /audit/compare to prevent brute-force abuse; ensure this is not bypassed by an upstream proxy caching or retrying requests.",
+    "reverse_proxy_recommended": true,
+    "reset_between_sessions": "Recommended if hosting multiple event sessions or if shared state becomes inconsistent. Use deploy/reset_challenge.sh.",
+    "solver_reference": "solver/solve.py",
+    "organizer_only_files": [
+      "docs/writeup.md",
+      "docs/hints.md",
+      "solver/solve.py"
+    ]
+  }
+}

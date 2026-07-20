@@ -1,0 +1,48 @@
+# CipherVault - .gitignore
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.mypy_cache/
+.pytest_cache/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+
+# --- Environment / secrets ---
+.env
+.env.local
+*.pem
+*.key
+
+# --- Database (recreated via deploy/reset_challenge.sh) ---
+instance/*.db
+instance/*.sqlite3
+*.db-journal
+
+# --- Flask ---
+.flaskenv
+
+# --- Docker ---
+*.log
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- Test / coverage artifacts ---
+.coverage
+htmlcov/
+.tox/
+
+# --- Screenshots placeholders (keep folder, ignore large binaries if desired) ---
+# Uncomment if you don't want screenshot images committed:
+# docs/screenshots/*.png

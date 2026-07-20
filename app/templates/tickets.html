@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Support Tickets - CipherVault{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-semibold mb-1">Internal Support Tickets</h2>
+    <p class="text-muted mb-0">Engineering &amp; Compliance queue — read-only view.</p>
+</div>
+
+{% if tickets %}
+    <div class="accordion" id="ticketsAccordion">
+        {% for ticket in tickets %}
+            <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h2 class="accordion-header" id="heading-{{ ticket.id }}">
+                    <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapse-{{ ticket.id }}"
+                            aria-expanded="false"
+                            aria-controls="collapse-{{ ticket.id }}">
+                        <span class="me-2 text-muted font-monospace small">{{ ticket.id }}</span>
+                        <span class="flex-grow-1">{{ ticket.subject }}</span>
+                        {% if ticket.status == "Open" %}
+                            <span class="badge bg-danger ms-2">Open</span>
+                        {% else %}
+                            <span class="badge bg-secondary ms-2">{{ ticket.status }}</span>
+                        {% endif %}
+                    </button>
+                </h2>
+                <div id="collapse-{{ ticket.id }}" class="accordion-collapse collapse"
+                     aria-labelledby="heading-{{ ticket.id }}" data-bs-parent="#ticketsAccordion">
+                    <div class="accordion-body">
+                        <p class="text-muted small mb-2">Submitted by: {{ ticket.submitted_by }}</p>
+                        <p class="mb-0">{{ ticket.body }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="text-muted mb-0">No tickets on file.</p>
+{% endif %}
+{% endblock %}

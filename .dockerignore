@@ -1,0 +1,53 @@
+# CipherVault - .dockerignore
+# Keeps the Docker build context small and fast by excluding files
+# that the container image doesn't need.
+
+# --- Version control ---
+.git/
+.gitignore
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.mypy_cache/
+.pytest_cache/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+
+# --- Environment / secrets (should be passed in at runtime, not baked into image) ---
+.env
+.env.local
+*.pem
+*.key
+
+# --- Database (created at container startup, not part of the image) ---
+instance/*.db
+instance/*.sqlite3
+*.db-journal
+
+# --- Editor / OS cruft ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- Test / coverage artifacts (not needed in the runtime image) ---
+.coverage
+htmlcov/
+.tox/
+tests/
+
+# --- Docs not needed inside the running container ---
+docs/screenshots/
+
+# --- Misc project files not needed in the image ---
+README.md
+LICENSE
+challenge.json
+deploy/

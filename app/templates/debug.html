@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Debug - CipherVault{% endblock %}
+
+{% block content %}
+<div class="alert alert-secondary d-flex align-items-center mb-4" role="alert">
+    <div>
+        <strong>Internal Diagnostic Interface</strong> — this panel is for engineering use only
+        and is not part of the standard employee workflow.
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <h5 class="card-title fw-semibold mb-3">Engine Diagnostics</h5>
+
+        <div class="row g-3">
+            <div class="col-md-4 col-6">
+                <div class="border rounded-3 p-3 h-100">
+                    <div class="text-muted small text-uppercase mb-1">Engine Status</div>
+                    <div class="fw-semibold">{{ diagnostics.engine_status }}</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="border rounded-3 p-3 h-100">
+                    <div class="text-muted small text-uppercase mb-1">Cipher Engine Version</div>
+                    <div class="fw-semibold">{{ diagnostics.cipher_engine_version }}</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="border rounded-3 p-3 h-100">
+                    <div class="text-muted small text-uppercase mb-1">Cipher Mode</div>
+                    <div class="fw-semibold">{{ diagnostics.cipher_mode }}</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="border rounded-3 p-3 h-100">
+                    <div class="text-muted small text-uppercase mb-1">Legacy Compatibility Mode</div>
+                    <div class="fw-semibold">{{ diagnostics.legacy_compatibility_mode }}</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="border rounded-3 p-3 h-100">
+                    <div class="text-muted small text-uppercase mb-1">Build</div>
+                    <div class="fw-semibold">{{ diagnostics.build }}</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-6">
+                <div class="border rounded-3 p-3 h-100">
+                    <div class="text-muted small text-uppercase mb-1">Uptime</div>
+                    <div class="fw-semibold">{{ diagnostics.uptime }}</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-6">
+                <div class="border rounded-3 p-3 h-100">
+                    <div class="text-muted small text-uppercase mb-1">Request Count (this worker)</div>
+                    <div class="fw-semibold">{{ diagnostics.request_count }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
